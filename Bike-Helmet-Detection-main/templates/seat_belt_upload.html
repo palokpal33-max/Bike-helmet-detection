@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Upload - Seat Belt Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/login" class="btn primary">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= UPLOAD CARD ================= -->
+    <div class="card" id="upload">
+      <h2 class="card-title">🪑 Seat Belt Detection</h2>
+      <p>Upload an image or video to detect seat belt usage</p>
+
+      <form
+        id="uploadForm"
+        action="/seat_belt_upload"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <input
+          class="file-input"
+          type="file"
+          name="file"
+          accept="image/*,video/*"
+          required
+        />
+        <button type="submit" class="btn primary">Detect</button>
+      </form>
+
+      <div id="loading" class="loader-box">
+        <div class="loader"></div>
+        <p>Processing... Please wait.</p>
+      </div>
+
+    </div>
+
+    {% if result_type == 'image' %}
+    <!-- Result Image -->
+    <div class="result">
+      <h3 class="green">Result Image:</h3>
+      <img
+        src="{{ url_for('static', filename='results/' + result_file) }}"
+        width="500"
+      />
+    </div>
+    {% elif result_type == 'video' %}
+    <!-- Result Video -->
+    <div class="result">
+      <h3 class="green">Result Video:</h3>
+      <video width="500" controls autoplay loop>
+        <source
+          src="{{ url_for('static', filename='results/' + result_file) }}"
+          type="video/mp4"
+        />
+      </video>
+      <p>
+        If video doesn't load, click
+        <a
+          href="{{ url_for('static', filename='results/' + result_file) }}"
+          target="_blank"
+          >here</a
+        >.
+      </p>
+    </div>
+    {% endif %}
+
+    <script>
+      const form = document.getElementById("uploadForm");
+      const loader = document.getElementById("loading");
+      form.addEventListener("submit", () => (loader.style.display = "block"));
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard - Bike Helmet Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/logout" class="btn primary">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="dashboard">
+      <div class="card">
+        <h2>Welcome to Your Dashboard</h2>
+        <p>You are now logged in. Access your personalized features here.</p>
+        <div class="hero-buttons">
+          <a href="/live" class="btn primary">Live Detection</a>
+          <a href="/upload_page" class="btn secondary">Upload File</a>
+        </div>
+      </div>
+
+      <!-- Statistics Section -->
+      <div class="card">
+        <h3>Detection Statistics</h3>
+        <div class="stats">
+          <div class="stat-item">
+            <h4>Total Helmets Detected</h4>
+            <p>{{ total_helmets }}</p>
+          </div>
+          <div class="stat-item">
+            <h4>Total Number Plates Detected</h4>
+            <p>{{ total_plates }}</p>
+          </div>
+          <div class="stat-item">
+            <h4>Total Seat Belts Detected</h4>
+            <p>{{ total_seat_belts }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="card">
+        <h3>Recent Results</h3>
+        {% if result_files %}
+          <div class="results-grid">
+            {% for result in result_files %}
+              <div class="result-item">
+                {% if result.type == 'image' %}
+                  <img src="{{ url_for('static', filename='results/' + result.filename) }}" alt="Result Image" style="max-width: 100%; height: auto;">
+                {% elif result.type == 'video' %}
+                  <video controls style="max-width: 100%; height: auto;">
+                    <source src="{{ url_for('static', filename='results/' + result.filename) }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                {% endif %}
+                <p>{{ result.filename }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p>No results available yet. Upload a file to see results here.</p>
+        {% endif %}
+      </div>
+    </section>
+
+  </body>
+</html>

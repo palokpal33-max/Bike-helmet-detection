@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bike Helmet Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a class="active" href="#">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/login" class="btn primary">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="hero-left">
+        <img
+          src="{{ url_for('static', filename='photo.png') }}"
+          alt="Bike Helmet"
+        />
+      </div>
+
+      <div class="hero-right">
+        <h1>Bike Helmet Detection</h1>
+        <p>
+          AI-powered system to detect helmets in images, videos, and live
+          camera.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="/live" class="btn primary">Live Helmet Detection</a>
+          <a href="/upload_page" class="btn secondary">Upload File</a>
+        </div>
+      </div>
+    </section>
+
+
+
+  </body>
+</html>

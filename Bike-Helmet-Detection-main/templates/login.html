@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login - Bike Helmet Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/login" class="btn primary">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= LOGIN FORM ================= -->
+    <section class="login">
+      <div class="card">
+        <h2>Login</h2>
+        <form action="/login" method="post">
+          <label for="username">Username or Email:</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username or email" required>
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <button type="submit" class="btn primary">Login</button>
+        </form>
+        {% if error %}
+        <p style="color: #dc3545; font-weight: bold;">{{ error }}</p>
+        {% endif %}
+      </div>
+    </section>
+
+  </body>
+</html>

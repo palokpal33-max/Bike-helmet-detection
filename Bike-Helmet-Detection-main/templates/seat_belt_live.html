@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Live Seat Belt Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/login" class="btn primary">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= LIVE DETECTION ================= -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>🪑 Live Seat Belt Detection</h1>
+        <p>Real-time seat belt detection using your webcam.</p>
+        <p class="text-secondary">
+          Press <strong>Ctrl + C</strong> in terminal to stop the server anytime.
+        </p>
+        <div class="hero-buttons">
+          <a href="/" class="btn secondary">⬅ Back to Home</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img
+          src="{{ url_for('seat_belt_video_feed') }}"
+          width="700"
+          height="400"
+          class="rounded shadow-lg border border-light"
+        />
+      </div>
+    </section>
+  </body>
+</html>

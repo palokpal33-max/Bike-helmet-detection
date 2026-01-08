@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>About - Bike Helmet Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">Project</div>
+
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/upload_page">Upload</a></li>
+          <li><a class="active" href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/login" class="btn primary">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about">
+      <div class="card">
+        <h2>About the Project</h2>
+        <p>
+          The Bike Helmet Detection project is an AI-powered system designed to enhance road safety by automatically detecting whether riders are wearing helmets in images, videos, and live camera feeds. This project leverages advanced computer vision techniques and machine learning models to identify helmets and promote compliance with safety regulations.
+        </p>
+        <p>
+          Key features include:
+        </p>
+        <ul>
+          <li>Real-time helmet detection from live camera feeds</li>
+          <li>Batch processing for uploaded images and videos</li>
+          <li>High accuracy using state-of-the-art YOLO models</li>
+          <li>User-friendly web interface built with Flask</li>
+          <li>Integration with modern web technologies for seamless experience</li>
+        </ul>
+        <p>
+          This project aims to contribute to reducing accidents by encouraging helmet usage among motorcyclists and cyclists. It can be used by law enforcement agencies, safety organizations, and individuals to monitor and promote helmet compliance. The system is built using Python, Flask, OpenCV, and YOLOv8 for robust and efficient detection.
+        </p>
+
+      </div>
+    </section>
+
+  </body>
+</html>
